@@ -41,7 +41,7 @@
     <section class="hero" id="top"><h1>${esc(S.name)}</h1><p class="role">${esc(S.role)}</p>${S.intro ? `<p class="intro">${esc(S.intro)}</p>` : ""}
       ${S.reel ? `<div class="go">${out({ label: u("reel"), url: S.reel }, "btn main")}</div>` : ""}<div class="shot">${vid(S.hero + (phone.matches ? "-cel" : ""))}<img class="seal" src="media/${S.heroSeal.image}.png" alt="${esc(S.heroSeal.alt)}"><div class="under"><span>${esc(S.available).split(" · ").map((x) => `<i>${x}</i>`).join(" · ")}</span><div class="cred">${esc(S.heroCredit)}</div></div></div></section>
     <section class="sec" id="layout">${head(u("layout"), u("lay"))}
-      ${LAY.map(by).map((p) => `<a class="card feat glass" href="#${p.slug}"><div class="tri">${["board", "layout", "final"].map((k) => `<figure><img src="media/sh040-${k}.jpg" alt=""><span class="lab">${u(k)}</span></figure>`).join("")}</div>
+      ${LAY.map(by).map((p) => `<a class="card feat glass" href="#${p.slug}"><div class="stages" data-src="${p.stages.video}" data-board="${p.stages.board}"><video src="media/${p.stages.video}.mp4" muted loop playsinline preload="metadata"></video><canvas></canvas>${["board", "layout", "final"].map((k) => `<span class="lab">${u(k)}</span>`).join("")}</div>
         <div class="txt"><h3>${esc(p.title)}</h3><p>${esc(p.card)}</p>${p.mine ? `<p>${esc(p.mine)}</p>` : ""}${tools(p.tools, "small")}<span class="see">${u("see")}</span></div></a>`).join("")}</section>
     <section class="sec" id="technical-art">${head(u("ta"), u("tec"))}<div class="cards">${LAY.map(by).filter((p) => p.tech).map((p) => ({ ...p, ...p.tech })).concat(TEC.map(by)).map(card).join("")}</div></section>
     <section class="sec" id="credits">${head(u("more"), u("others"))}<div class="cards four">${S.more.map(other).join("")}</div></section>
@@ -97,6 +97,42 @@
     const size = new ResizeObserver(draw); size.observe(box);
     const loop = () => { if (!box.isConnected) return size.disconnect(); if (v.dataset.on && !v.paused) draw(); requestAnimationFrame(loop); };
     loop();
+  }
+
+  /* Sección Layout: un solo plano partido en storyboard, layout y final. Las divisiones se corren solas y, con el mouse, se abre la etapa que está debajo. */
+  function stages(box) {
+    const v = $("video", box), c = $("canvas", box), g = c.getContext("2d"), labs = $$(".lab", box), img = new Image(), part = [+box.dataset.board, 1, 1], tilt = .07;
+    let pos = [1 / 3, 2 / 3], over = null, t0 = performance.now(), last = t0, hot = false;
+    const goal = (now) => {
+      const i = over ?? (still ? null : Math.floor(Math.max(0, now - t0) / 2800) % 3), m = phone.matches ? 0 : .17; /* m: lo que queda a la vista de las otras dos; en el celular, nada */
+      return i === null ? [1 / 3, 2 / 3] : [[1 - 2 * m, 1 - m], [m, 1 - m], [m, 2 * m]][i];
+    };
+    const draw = () => {
+      const src = v.readyState >= 2 ? v : !hot && img.complete && img.naturalWidth ? img : null, d = Math.min(devicePixelRatio || 1, 2), W = Math.round(c.clientWidth * d), H = Math.round(c.clientHeight * d);
+      if (src === v) hot = true;
+      if (!src || !W) return;
+      if (c.width !== W || c.height !== H) { c.width = W; c.height = H; }
+      const s = H * tilt * 2, x = [-s, ...pos.map((p) => -s / 2 + p * (W + s)), W + s], sh = (src.videoHeight || src.naturalHeight) / 3;
+      for (let k = 0; k < 3; k++) {
+        const a = x[k], b = x[k + 1], sw = (src.videoWidth || src.naturalWidth) * part[k], z = Math.max(W / sw, H / sh) * 1.055, w = W / z, h = H / z; /* un poco ampliado: deja afuera el marco del dibujo y los textos de la captura */
+        labs[k].style.transform = `translateX(${Math.max(a - s / 2, 0) / d}px)`; labs[k].style.opacity = Math.min(b, W) - Math.max(a, 0) > 125 * d ? 1 : 0;
+        if (b - a < 1) continue;
+        g.save(); g.beginPath(); g.moveTo(a + s / 2, 0); g.lineTo(b + s / 2, 0); g.lineTo(b - s / 2, H); g.lineTo(a - s / 2, H); g.clip();
+        g.drawImage(src, (sw - w) / 2, k * sh + (sh - h) / 2, w, h, 0, 0, W, H); g.restore();
+      }
+      g.strokeStyle = "#fff"; g.lineWidth = 2 * d; x.slice(1, 3).forEach((q) => { g.beginPath(); g.moveTo(q + s / 2, 0); g.lineTo(q - s / 2, H); g.stroke(); });
+    };
+    img.onload = draw; img.src = `media/${box.dataset.src}.jpg`; v.addEventListener("loadeddata", draw);
+    const size = new ResizeObserver(draw); size.observe(box);
+    box.addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; const r = box.getBoundingClientRect(), s = r.height * tilt * 2, q = (e.clientX - r.left - s / 2 + s * (e.clientY - r.top) / r.height + s / 2) / (r.width + s); over = Math.max(0, Math.min(2, Math.floor(q * 3))); });
+    box.addEventListener("pointerleave", () => { if (over === null) return; t0 = performance.now() - over * 2800; over = null; });
+    const loop = (now) => {
+      if (!box.isConnected) return size.disconnect();
+      const k = still && over === null ? 1 : 1 - Math.exp(-Math.min(now - last, 100) / 190), to = goal(now), move = Math.abs(to[0] - pos[0]) + Math.abs(to[1] - pos[1]) > .0005; last = now;
+      if (v.dataset.on && (move || !v.paused)) { pos = pos.map((p, i) => p + (to[i] - p) * k); draw(); }
+      requestAnimationFrame(loop);
+    };
+    requestAnimationFrame(loop);
   }
 
   /* Botón de pausa de un video en bucle. */
@@ -202,6 +238,7 @@
       $("footer").textContent = `© ${S.name}. ${u("rights")}`;
       box.close();
       $$(".solo").forEach((el) => { wipe($(".cmp", el), 2); pauser($("video", el), $(".pp", el)); grower(el, $(".fs", el)); });
+      $$(".stages").forEach(stages);
       const all = $$(".med");
       /* los videos de las etapas muestran el mismo momento: el que arranca se acomoda a los que ya están andando */
       let lead; $$(".steps video").forEach((v) => v.addEventListener("playing", () => { if (!lead || lead.paused || !lead.isConnected) lead = v; else if (Math.abs(v.currentTime - lead.currentTime) > .08) v.currentTime = lead.currentTime; }));

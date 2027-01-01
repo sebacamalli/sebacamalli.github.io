@@ -37,6 +37,7 @@ window.SITE = {
       line: { en: "Mixed reality animated film", es: "Película animada de realidad mixta" },
       card: { en: "Mixed reality film directed by Andy Serkis and Josh Nelson Youssef, made with Google. Official Selection, Venice Immersive 2026.", es: "Película de realidad mixta dirigida por Andy Serkis y Josh Nelson Youssef, hecha con Google. Selección Oficial, Venice Immersive 2026." },
       mine: { en: "I did the full layout of two of its sequences.", es: "Hice el layout completo de dos de las secuencias." },
+      stages: { video: "nev-etapas", board: 1106 / 1440 },
       /* la misma película, en la sección Technical Art */
       tech: { cover: "nev-tecnico", tools: ["maya", "unity"], card: { en: "Scenes prepared for the animation team, and characters, props and hand-painted animation integrated in Unity.", es: "Preparación de escenas para el equipo de animación, e integración en Unity de personajes, objetos y animación pintada a mano." } },
       facts: [[{ en: "Role", es: "Rol" }, "Layout Artist, Technical Artist"], [{ en: "Studio", es: "Estudio" }, "3dar"], [{ en: "Platform", es: "Plataforma" }, "Android XR / Xreal Aura"], [{ en: "Year", es: "Año" }, "2025 – 2026"]],

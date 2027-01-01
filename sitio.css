@@ -84,11 +84,10 @@ a.card:hover { color: inherit; border-color: var(--red); }
 .card .role { font: 14px var(--mono); color: var(--red); }
 .card .tools { margin-top: auto; padding-top: 6px; }
 .see { font: 500 14px var(--mono); } .see::after { content: " \2192"; } .card:hover .see { color: var(--red); }
-.tri { display: grid; grid-template-columns: 1fr 1.31fr 1.31fr; gap: 2px; }
-.tri figure { position: relative; }
-.tri img { aspect-ratio: 1120 / 484; object-fit: cover; } .tri figure:first-child img { aspect-ratio: 860 / 484; }
+.stages { position: relative; aspect-ratio: 1440 / 622; background: #111; overflow: hidden; } .stages :is(video, canvas) { position: absolute; inset: 0; height: 100%; } .stages video { opacity: .01; object-fit: cover; }
+.stages .lab { left: 14px; bottom: 14px; font-size: 14px; transition: opacity .25s; }
 .lab { position: absolute; left: 10px; bottom: 10px; padding: 4px 9px; font: 500 13px var(--mono); border-radius: 6px; background: var(--glass-2); color: var(--ink); pointer-events: none; }
-.feat .txt { align-items: center; text-align: center; padding: 26px 20px; } .feat h3 { font-size: 28px; } .feat p { text-wrap: balance; }
+.feat .txt { align-items: center; text-align: center; padding: 30px 20px; } .feat h3 { font-size: clamp(28px, 3vw, 38px); } .feat p { max-width: var(--read); } .feat p { text-wrap: balance; }
 
 /* Listas parejas */
 .list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
@@ -204,7 +203,7 @@ footer { padding: 40px 0; font-size: 14px; color: var(--soft); text-align: cente
   .seal { right: auto; left: 12px; } .shot::before { right: auto; left: 0; width: 60%; border-radius: 14px 0 0; background: radial-gradient(farthest-side at 0 0, #000000b0, #00000070 50%, transparent); }
   .cards, .cards.four, .list, .steps, .about, .low { grid-template-columns: 1fr; } .about img { max-width: 240px; margin-inline: auto; }
   .grid { --n: 1 !important; } .grid.four { --n: 2 !important; } .stats { grid-template-columns: 1fr 1fr; }
-  .tri { grid-template-columns: 1fr; } .tri figure:first-child img { aspect-ratio: 1120 / 484; }
+  .stages { aspect-ratio: 5 / 4; }
   .solo:not(.full) .cmp { aspect-ratio: 4 / 3; } .strip { --r: 16 / 6; } .ctl { flex-wrap: wrap; gap: 0 12px; } .bar { order: -1; flex-basis: 100%; } .ctl b { margin-right: auto; } .seq { padding: 8px; }
   .reach .facts { --n: 1 !important; }
 }
