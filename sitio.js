@@ -2,11 +2,12 @@
   const S = window.SITE, $ = (q, r = document) => r.querySelector(q), $$ = (q, r = document) => [...r.querySelectorAll(q)];
   const UI = {
     en: { ta: "Technical Art", about: "About", skills: "Skills", exp: "Experience", contact: "Contact", toLight: "Switch to light mode", toDark: "Switch to dark mode", language: "Language", menu: "Menu", layout: "Layout", final: "Final", board: "Storyboard", drag: "Compare layout and final", more: "Also worked on", edu: "Education", often: "Frequent use", some: "Occasional use", langs: "Languages", spec: "What I do", copy: "Copy email", copied: "Copied", reel: "Watch the reel", next: "Next", all: "Back to work", see: "See how it was made", open: "Open project", play: "Play", pause: "Pause", seek: "Position in the sequence", big: "Enlarge", small: "Close", prev: "Previous", nextOne: "Next", cv: "Download CV", detail: "See details", hide: "Hide details", seeProject: "See project",
-      lay: "Where the camera goes, what the shot shows and how the scene reaches animation", tec: "Scenes ready for animation, engine integration, tools, rigs and effects for real time", others: "More worlds made at 3dar for Meta Horizon Worlds", rights: "Project images belong to their respective owners." },
+      lay: "Where the camera goes, what the shot shows and how the scene reaches animation", tec: "Scenes ready for animation, engine integration, tools, rigs and effects for real time", others: "Personal rigging projects, and other worlds made at 3dar for Meta Horizon Worlds", own: "Personal project", rights: "Project images belong to their respective owners." },
     es: { ta: "Technical Art", about: "Sobre mí", skills: "Habilidades", exp: "Experiencia", contact: "Contacto", toLight: "Pasar a modo claro", toDark: "Pasar a modo oscuro", language: "Idioma", menu: "Menú", layout: "Layout", final: "Final", board: "Storyboard", drag: "Comparar layout y final", more: "También trabajé en", edu: "Formación", often: "Uso frecuente", some: "Uso ocasional", langs: "Idiomas", spec: "Qué hago", copy: "Copiar correo", copied: "Copiado", reel: "Ver el reel", next: "Siguiente", all: "Volver a los trabajos", see: "Mirá cómo se hizo", open: "Abrir proyecto", play: "Reproducir", pause: "Pausar", seek: "Posición en la secuencia", big: "Agrandar", small: "Cerrar", prev: "Anterior", nextOne: "Siguiente", cv: "Descargar CV", detail: "Ver detalle", hide: "Ocultar detalle", seeProject: "Ver proyecto",
-      lay: "Dónde va la cámara, qué muestra el plano y cómo llega la escena a animación", tec: "Escenas listas para animar, integración en el motor, herramientas, rigs y efectos para tiempo real", others: "Más mundos hechos en 3dar para Meta Horizon Worlds", rights: "Las imágenes de los proyectos pertenecen a sus respectivos dueños." },
+      lay: "Dónde va la cámara, qué muestra el plano y cómo llega la escena a animación", tec: "Escenas listas para animar, integración en el motor, herramientas, rigs y efectos para tiempo real", others: "Proyectos personales de rigging y otros mundos hechos en 3dar para Meta Horizon Worlds", own: "Proyecto personal", rights: "Las imágenes de los proyectos pertenecen a sus respectivos dueños." },
   };
-  const LAY = ["nevatars"], TEC = ["video-to-animation", "cute-animal-rescue", "zaku", "fauno-rig", "isetta-rig"];
+  const LAY = ["nevatars"], TEC = ["video-to-animation", "cute-animal-rescue", "zaku"], OWN = S.more.filter((m) => m.slug).map((m) => m.slug); /* OWN: los de "También trabajé en" con página propia */
+  const home4 = (s) => (LAY.includes(s) ? "layout" : TEC.includes(s) ? "technical-art" : "credits");
   const load = (k) => { try { return localStorage.getItem(k); } catch (e) {} }, save = (k, v) => { try { localStorage.setItem(k, v); } catch (e) {} };
   let lang = load("lang") === "es" ? "es" : "en", mode = load("mode") === "light" ? "light" : "dark";
   const still = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -30,7 +31,7 @@
   const wipeBox = (n, late) => `<div class="cmp" data-src="${n}"><video ${late ? "" : `src="media/${n}.mp4"`} muted loop playsinline preload="metadata"></video><canvas></canvas><input type="range" min="0" max="100" step="0.1" value="50" aria-label="${u("drag")}"><i></i><span class="lab">${u("layout")}</span><span class="lab r">${u("final")}</span></div>`;
 
   const card = (p) => `<a class="card glass" href="#${p.slug}">${p.coverImage ? `<img src="media/${p.coverImage}.jpg" alt="">` : vid(p.cover)}<div class="txt"><h3>${esc(p.title)}</h3><p>${esc(p.card)}</p>${tools(p.tools, "small")}<span class="see">${u("open")}</span></div></a>`;
-  const other = (m) => `<${m.url ? `a href="${m.url}" target="_blank" rel="noopener"` : "div"} class="card glass"><img src="media/${m.image}.jpg" alt="" loading="lazy"><div class="txt"><h3>${esc(m.title)}</h3><span class="role">${esc(m.role)}</span><p>${esc(m.text)}</p>${tools(m.tools, "small")}</div></${m.url ? "a" : "div"}>`;
+  const other = (m) => m.slug ? ((p) => `<a class="card glass" href="#${p.slug}">${vid(p.cover)}<div class="txt"><h3>${esc(p.title)}</h3><span class="role">${u("own")}</span><p>${esc(p.card)}</p>${tools(p.tools, "small")}</div></a>`)(by(m.slug)) : `<${m.url ? `a href="${m.url}" target="_blank" rel="noopener"` : "div"} class="card glass"><img src="media/${m.image}.jpg" alt="" loading="lazy"><div class="txt"><h3>${esc(m.title)}</h3><span class="role">${esc(m.role)}</span><p>${esc(m.text)}</p>${tools(m.tools, "small")}</div></${m.url ? "a" : "div"}>`;
   const parts = (ps) => (ps ? `<details><summary class="btn"><span class="a">${u("detail")}</span><span class="b">${u("hide")}</span></summary><ul class="parts">${ps.map((p) => `<li><h3>${esc(p.title)}</h3><small>${esc(p.role)}</small>${p.items ? `<ul>${t(p.items).map((x) => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}${p.slug ? `<a class="back" href="#${p.slug}">${u("seeProject")}</a>` : ""}</li>`).join("")}</ul></details>` : "");
   /* path: varios puestos en la misma empresa; ahí el título es la empresa y cada puesto va en una línea de tiempo. */
   const job = (j) => `<article class="job"><div class="when">${esc(j.when)}</div><div><h3>${esc(j.path ? j.where : j.role)}</h3><p class="where">${j.path ? esc(j.meta) : `${esc(j.where)}${j.meta ? `. ${esc(j.meta)}` : ""}`}</p>${j.text ? `<p>${esc(j.text)}</p>` : ""}${j.path ? `<ol class="path">${j.path.map((s) => `<li><h3>${esc(s.role)}</h3><small>${esc(s.when)}</small>${parts(s.parts)}</li>`).join("")}</ol>` : parts(j.parts)}</div></article>`;
@@ -43,7 +44,7 @@
       ${LAY.map(by).map((p) => `<a class="card feat glass" href="#${p.slug}"><div class="tri">${["board", "layout", "final"].map((k) => `<figure><img src="media/sh040-${k}.jpg" alt=""><span class="lab">${u(k)}</span></figure>`).join("")}</div>
         <div class="txt"><h3>${esc(p.title)}</h3><p>${esc(p.card)}</p>${p.mine ? `<p>${esc(p.mine)}</p>` : ""}${tools(p.tools, "small")}<span class="see">${u("see")}</span></div></a>`).join("")}</section>
     <section class="sec" id="technical-art">${head(u("ta"), u("tec"))}<div class="cards">${LAY.map(by).filter((p) => p.tech).map((p) => ({ ...p, ...p.tech })).concat(TEC.map(by)).map(card).join("")}</div></section>
-    <section class="sec" id="credits">${head(u("more"), u("others"))}<div class="cards">${S.more.map(other).join("")}</div></section>
+    <section class="sec" id="credits">${head(u("more"), u("others"))}<div class="cards four">${S.more.map(other).join("")}</div></section>
     <section class="sec" id="about">${head(u("about"))}<div class="panel glass about"><img src="media/${S.photo}.jpg" alt="${esc(S.name)}"><div>${paras(S.about)}</div></div></section>
     <section class="sec" id="skills">${head(u("skills"))}<div class="two skills"><div class="panel glass"><h3>${u("spec")}</h3><ul class="spec">${S.skills.map(([a, b]) => `<li><b>${esc(a)}</b><span>${esc(b)}</span></li>`).join("")}</ul></div>
       <div class="panel glass"><h3>${u("often")}</h3>${tools(S.toolsOften)}<h3>${u("some")}</h3>${tools(S.toolsSometimes)}<h3>${u("langs")}</h3><ul class="lang">${S.languages.map(([a, b]) => `<li>${esc(a)} <span class="soft">${esc(b)}</span></li>`).join("")}</ul></div></div></section>
@@ -65,7 +66,7 @@
     : b.video ? `<figure class="blk">${film(b.video)}${cap(b)}</figure>`
     : `<figure class="blk"><div class="grid ${b.cols === 4 ? "four" : ""}" style="--n:${b.cols}">${(b.clips || b.images).map(b.clips ? clip : pic).join("")}</div>${cap(b)}</figure>`;
   const project = (p) => {
-    const order = [...LAY, ...TEC], n = by(order[(order.indexOf(p.slug) + 1) % order.length]), back = LAY.includes(p.slug) ? "layout" : "technical-art";
+    const order = [...LAY, ...TEC, ...OWN], n = by(order[(order.indexOf(p.slug) + 1) % order.length]), back = home4(p.slug);
     return `<section class="top"><a class="back" href="#${back}">${u("all")}</a><h1>${esc(p.title)}</h1><p class="line">${esc(p.line)}</p>${tools(p.tools)}${facts(p.facts, 4, "glass")}<div class="lead">${paras(p.text)}</div>${p.link ? out(p.link) : ""}</section>
       ${p.blocks.map(block).join("")}<div class="sec"><div class="panel glass next"><a href="#${back}">${u("all")}</a><a href="#${n.slug}">${u("next")}: ${esc(n.title)}</a></div></div>${contact()}`;
   };
@@ -208,7 +209,7 @@
       $$(".seq").forEach((el) => sequence(el, p.blocks.find((b) => b.sequence === el.dataset.seq)));
       $$("main video").forEach((v) => seen.observe(v));
       $("#copy").onclick = (e) => navigator.clipboard.writeText(S.email).then(() => { e.target.textContent = u("copied"); }).catch(() => {});
-      if (p) mark(LAY.includes(p.slug) ? "layout" : "technical-art");
+      if (p) mark(home4(p.slug));
     }
     if (force) return spy();
     const el = !p && id && id !== "top" && document.getElementById(id);
@@ -216,37 +217,54 @@
     spy();
   }
 
-  /* Fondo: un ruido que se deforma a sí mismo y cambia de a poco. Se dibuja en baja resolución y se estira. */
+  /* Fondo: un ruido que se deforma a sí mismo y cambia de a poco. Se dibuja en baja resolución y se estira.
+     Alrededor del mouse se enfoca y toma color: hand guarda dónde está (x, y), hacia dónde va (tx, ty) y cuánto se nota (f, de 0 a 1). */
+  const hand = { x: 0, y: 0, tx: 0, ty: 0, f: 0, on: 0 };
   const air = (() => {
     const c = $("#bg"), gl = c.getContext("webgl", { alpha: false, antialias: false });
     if (!gl) return null;
     const make = (type, src) => { const s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s); return s; };
     const pr = gl.createProgram();
     gl.attachShader(pr, make(gl.VERTEX_SHADER, "attribute vec2 p; void main(){ gl_Position = vec4(p, 0., 1.); }"));
-    gl.attachShader(pr, make(gl.FRAGMENT_SHADER, `precision highp float; uniform vec2 r; uniform float t, l;
+    gl.attachShader(pr, make(gl.FRAGMENT_SHADER, `precision highp float; uniform vec2 r; uniform vec3 m; uniform float t, l;
       float h(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       float n(vec2 p){ vec2 i = floor(p), f = fract(p); f = f * f * f * (f * (f * 6. - 15.) + 10.); return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + 1.), f.x), f.y); }
       float s(vec2 p){ return n(p) * .68 + n(p * 2.1 + 7.) * .32; }
       void main(){
-        vec2 p = gl_FragCoord.xy / max(r.x, r.y) * 5.6;
+        vec2 e = (gl_FragCoord.xy - m.xy) / max(r.x, r.y); float g = exp(-dot(e, e) * 42.) * m.z;
+        vec2 p = (gl_FragCoord.xy / max(r.x, r.y) - e * g * .22) * 5.6;
         vec2 q = vec2(s(p + t * .5), s(p + 5.2 - t * .4));
-        float a = s(p + q * 2.2 + t * .3), b = smoothstep(.3, .78, a), w = smoothstep(.5, .85, q.y);
-        vec3 d = mix(vec3(.055, .058, .075), vec3(.20, .22, .33), b); d += vec3(.17, .055, .035) * w * b;
-        vec3 k = mix(vec3(.80, .825, .86), vec3(.965, .97, .98), b); k -= vec3(.0, .05, .06) * w * b;
+        float a = s(p + q * 2.2 + t * .3) + (n(p * 5. + q * 6.) - .5) * .2 * g, b = smoothstep(.3 + .17 * g, .78 - .24 * g, a), w = smoothstep(.5, .85, q.y);
+        vec3 d = mix(vec3(.055, .058, .075), vec3(.20, .22, .33), b); d += vec3(.17, .055, .035) * max(w * b, g * (.25 + .75 * b));
+        vec3 k = mix(vec3(.80, .825, .86), vec3(.965, .97, .98), b); k -= max(vec3(.0, .05, .06) * w * b, vec3(.01, .13, .15) * g * (.25 + .75 * b));
         gl_FragColor = vec4(mix(d, k, l) + (h(gl_FragCoord.xy * .731) - .5) / 90., 1.);
       }`));
     gl.linkProgram(pr); if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) return null;
     gl.useProgram(pr);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
     gl.enableVertexAttribArray(0); gl.bindAttribLocation(pr, 0, "p"); gl.vertexAttribPointer(gl.getAttribLocation(pr, "p"), 2, gl.FLOAT, false, 0, 0);
-    const at = (k) => gl.getUniformLocation(pr, k), R = at("r"), T = at("t"), L = at("l");
+    const at = (k) => gl.getUniformLocation(pr, k), R = at("r"), T = at("t"), L = at("l"), M = at("m");
     return (now = performance.now()) => {
       const w = Math.ceil(innerWidth / 2), h = Math.ceil(innerHeight / 2);
       if (c.width !== w || c.height !== h) { c.width = w; c.height = h; gl.viewport(0, 0, w, h); }
-      gl.uniform2f(R, w, h); gl.uniform1f(T, 20 + now / 8000); gl.uniform1f(L, mode === "light" ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
+      gl.uniform2f(R, w, h); gl.uniform3f(M, hand.x / 2, h - hand.y / 2, hand.f); gl.uniform1f(T, 20 + now / 8000); gl.uniform1f(L, mode === "light" ? 1 : 0); gl.drawArrays(gl.TRIANGLES, 0, 3);
     };
   })();
-  if (air) { let last = 0; const tick = (now) => { if (now - last > 50) { last = now; air(now); } requestAnimationFrame(tick); }; if (still) addEventListener("resize", () => air()); else requestAnimationFrame(tick); }
+  if (air) { 
+    let last = 0;
+    const tick = (now) => {
+      const dt = now - last;
+      if (dt > (hand.on || hand.f > .01 ? 30 : 50)) {
+        const k = 1 - Math.exp(-dt / 160); /* sigue al mouse con un poco de retraso */
+        last = now; hand.x += (hand.tx - hand.x) * k; hand.y += (hand.ty - hand.y) * k; hand.f += (hand.on - hand.f) * k * .5; air(now);
+      }
+      requestAnimationFrame(tick);
+    };
+    if (!still) {
+      addEventListener("pointermove", (e) => { if (e.pointerType !== "mouse") return; hand.tx = e.clientX; hand.ty = e.clientY; if (hand.f < .01) { hand.x = hand.tx; hand.y = hand.ty; } hand.on = 1; }, { passive: true });
+      document.documentElement.addEventListener("pointerleave", () => { hand.on = 0; });
+    }
+     if (still) addEventListener("resize", () => air()); else requestAnimationFrame(tick); }
 
   addEventListener("hashchange", () => render());
   phone.addEventListener("change", () => { if (view === "home") render(true); });
@@ -255,7 +273,6 @@
   $("#mode").onclick = () => { mode = mode === "dark" ? "light" : "dark"; save("mode", mode); paintMode(); };
   $("#open").onclick = () => $("#open").setAttribute("aria-expanded", $("header").classList.toggle("open"));
   document.addEventListener("click", (e) => {
-    $$(".drop[open]").forEach((d) => { if (!d.contains(e.target) || e.target.closest("li")) d.open = false; });
     const a = e.target.closest('a[href^="#"]'); if (a && a.getAttribute("href") === (location.hash || "#top")) { e.preventDefault(); render(); }
   });
   render();

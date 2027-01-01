@@ -73,8 +73,9 @@ main > *, footer { width: min(var(--wide), 100% - 2 * var(--gut)); margin-inline
 .tools.small { gap: 6px 14px; } .tools.small li { border: 0; padding: 0; font-size: 13px; color: var(--soft); gap: 7px; } .tools.small img { width: 20px; height: 20px; }
 
 /* Tarjetas */
-.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
-.cards:has(> :nth-child(2):last-child) { grid-template-columns: 1fr 1fr; width: calc((100% - 36px) / 3 * 2 + 18px); margin-inline: auto; } /* si son dos, del mismo tamaño que las de tres y centradas */
+.cards { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+/* También trabajé en: segundo orden, más chicas */
+.cards.four { grid-template-columns: repeat(4, 1fr); gap: 14px; } .four .card p { font-size: 15px; } .four .card .role { font-size: 13px; }
 .card { display: flex; flex-direction: column; overflow: hidden; text-decoration: none; }
 a.card:hover { color: inherit; border-color: var(--red); }
 .card > :is(video, img) { aspect-ratio: 16 / 10; object-fit: cover; }
@@ -193,7 +194,7 @@ footer { padding: 40px 0; font-size: 14px; color: var(--soft); text-align: cente
   header .set { flex-wrap: wrap; }
 }
 @media (max-width: 900px) {
-  .cards { grid-template-columns: 1fr 1fr; } .cards:has(> :nth-child(2):last-child) { width: 100%; } .cards > :first-child:nth-last-child(3) { grid-column: 1 / -1; }
+  .cards.four { grid-template-columns: 1fr 1fr; }
   .two, .lead { grid-template-columns: 1fr; } .steps { grid-template-columns: 1fr 1fr; } .facts { --n: 2 !important; }
   .job { grid-template-columns: 1fr; } .about { grid-template-columns: 220px 1fr; }
 }
@@ -201,7 +202,7 @@ footer { padding: 40px 0; font-size: 14px; color: var(--soft); text-align: cente
   .shot { width: 100%; } .shot video { aspect-ratio: 5 / 4; } /* en el celular el sello va a la izquierda: a la derecha tapa la cara de la guerrera */
   .cred { order: -1; width: 100%; text-align: center; } .under { row-gap: 10px; } .under span { width: 100%; text-align: center; text-wrap: balance; }
   .seal { right: auto; left: 12px; } .shot::before { right: auto; left: 0; width: 60%; border-radius: 14px 0 0; background: radial-gradient(farthest-side at 0 0, #000000b0, #00000070 50%, transparent); }
-  .cards, .cards:has(> :nth-child(2):last-child), .list, .steps, .about, .low { grid-template-columns: 1fr; } .about img { max-width: 240px; margin-inline: auto; }
+  .cards, .cards.four, .list, .steps, .about, .low { grid-template-columns: 1fr; } .about img { max-width: 240px; margin-inline: auto; }
   .grid { --n: 1 !important; } .grid.four { --n: 2 !important; } .stats { grid-template-columns: 1fr 1fr; }
   .tri { grid-template-columns: 1fr; } .tri figure:first-child img { aspect-ratio: 1120 / 484; }
   .solo:not(.full) .cmp { aspect-ratio: 4 / 3; } .strip { --r: 16 / 6; } .ctl { flex-wrap: wrap; gap: 0 12px; } .bar { order: -1; flex-basis: 100%; } .ctl b { margin-right: auto; } .seq { padding: 8px; }

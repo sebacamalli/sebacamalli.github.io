@@ -202,8 +202,10 @@ window.SITE = {
     },
   ],
 
-  /* También trabajé en. Todos en 3dar, para Meta Horizon Worlds. */
+  /* También trabajé en: otros mundos de 3dar para Meta Horizon Worlds y proyectos personales. */
   more: [
+    { slug: "fauno-rig" }, // los que tienen página propia toman los datos de "projects"
+    { slug: "isetta-rig" },
     { title: "Cosmic Theater", image: "w-cosmic", role: "FX Artist", url: "https://www.3dar.com/p/cosmic-theater",
       text: { en: "Neon sci-fi cinema in Venues, Meta's space for live events. I made real-time FX, imported and built 3D assets inside Horizon Worlds, and animated in Unity.", es: "Cine de ciencia ficción y neón en Venues, el espacio de Meta para eventos en vivo. Hice FX en tiempo real, importé y armé elementos 3D dentro de Horizon Worlds, y animé en Unity." }, tools: ["horizon", "popcornfx", "unity"] },
     { title: "Whisper Island", image: "w-whisper", role: "FX & Technical Artist",
