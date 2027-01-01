@@ -44,7 +44,7 @@ nav a.on { background: color-mix(in srgb, var(--red) 20%, transparent); color: v
 main > *, footer { width: min(var(--wide), 100% - 2 * var(--gut)); margin-inline: auto; }
 .sec { padding-top: clamp(64px, 8vw, 112px); }
 .head { text-align: center; margin-bottom: 28px; }
-.head p { color: var(--soft); max-width: var(--read); margin: 10px auto 0; text-wrap: balance; }
+.head p { color: var(--soft); max-width: 860px; margin: 10px auto 0; text-wrap: balance; }
 .panel { padding: clamp(20px, 2.6vw, 34px); }
 .panel p + p { margin-top: 12px; }
 .two { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
@@ -87,7 +87,7 @@ a.card:hover { color: inherit; border-color: var(--red); }
 .stages { position: relative; aspect-ratio: 1440 / 622; background: #111; overflow: hidden; } .stages :is(video, canvas) { position: absolute; inset: 0; height: 100%; } .stages video { opacity: .01; object-fit: cover; }
 .stages .lab { left: 14px; bottom: 14px; font-size: 14px; transition: opacity .25s; }
 .lab { position: absolute; left: 10px; bottom: 10px; padding: 4px 9px; font: 500 13px var(--mono); border-radius: 6px; background: var(--glass-2); color: var(--ink); pointer-events: none; }
-.feat .txt { align-items: center; text-align: center; padding: 30px 20px; } .feat h3 { font-size: clamp(28px, 3vw, 38px); } .feat p { max-width: var(--read); } .feat p { text-wrap: balance; }
+.feat .txt { padding: 26px 28px 28px; align-items: center; } .feat h3 { font-size: clamp(28px, 3vw, 38px); } .feat p { font-size: 17px; width: 100%; } /* solo los textos van a la izquierda */
 
 /* Listas parejas */
 .list { display: grid; grid-template-columns: 1fr 1fr; gap: 26px 40px; }
