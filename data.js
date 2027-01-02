@@ -248,9 +248,9 @@ window.SITE = {
           { title: "Cosmic Theater, Whisper Island", role: "FX Artist, FX & Technical Artist", items: { en: ["Import, update and creation of 3D assets inside Horizon Worlds", "Real-time FX in PopcornFX", "Animation in Unity"], es: ["Importación, actualización y creación de elementos 3D dentro de Horizon Worlds", "FX en tiempo real en PopcornFX", "Animación en Unity"] } },
         ] },
       ] },
-    { when: { en: "May – Jul 2023", es: "May – jul 2023" }, where: "Waypoint", role: "3D Artist", meta: { en: "Freelance, remote (Los Angeles)", es: "Freelance, remoto (Los Ángeles)" },
+    { when: { en: "May – Jul 2023", es: "May – jul 2023" }, where: "Waypoint", meta: { en: "Freelance, remote (Los Angeles)", es: "Freelance, remoto (Los Ángeles)" },
       text: { en: "Hard-surface mech character for a cinematic made in Unreal Engine.", es: "Personaje mecha de superficies duras para una cinemática hecha en Unreal Engine." },
-      parts: [{ title: "Mobile Suit Gundam", role: "3D Artist", slug: "zaku", items: { en: ["High-poly model", "Low-poly retopology", "UVs and texture baking"], es: ["Modelo en alta resolución", "Retopología en baja resolución", "UVs y bakeo de texturas"] } }] },
+      path: [{ role: "3D Artist", parts: [{ title: "Mobile Suit Gundam", role: "3D Artist", slug: "zaku", items: { en: ["High-poly model", "Low-poly retopology", "UVs and texture baking"], es: ["Modelo en alta resolución", "Retopología en baja resolución", "UVs y bakeo de texturas"] } }] }] },
   ],
   education: [
     { when: { en: "2021 – 2025, coursework", es: "2021 – 2025, cursada" }, role: { en: "3D Animation and Visual Effects (university technical degree)", es: "Tecnicatura Universitaria en Animación 3D y Efectos Visuales" }, where: { en: "National University of San Martín (UNSAM)", es: "Universidad Nacional de San Martín (UNSAM)" } },
